@@ -6,17 +6,32 @@ import { API_BASE_URL } from "@/utils/api";
 import "./Works.css";
 
 const defaultProjects = [
-  {
-    id: "p1",
-    title: "Flintsector",
+
+   {
+    id: "p11",
+    title: "Hospital POS",
     category: "E-Commerce",
     year: "2026",
-    tags: ["Next.js", "Express.js", "PostgraSQL", "TailwindCSS"],
+    tags: ["Html", "Css", "Javascript"],
     description:
-      "FlintSector is a modern streetwear e-commerce store specializing in oversized T-shirts and jersey bottom pants. Designed for streetwear enthusiasts, it combines bold styles, premium aesthetics, and a smooth shopping experience. The website features stylish product collections, detailed product pages, and WhatsApp-based ordering for a convenient and seamless shopping journey.",
-    image: "./images/Project01.jpeg",
-    link: "https://flintsector-1eqj.vercel.app/",
+      "UCare is a hospital management application designed to streamline healthcare operations, manage hospital workflows, and support administrators, doctors, and receptionists through secure authentication and role-based access control.",
+      image: "./images/TRAVELyn(5).png",
+    link: "https://ucare-hospital-yvph.vercel.app/",
   },
+
+    {
+    id: "p3",
+    title: "Travelyn",
+    category: " Package Booking Platform",
+    year: "2026",
+    tags: ["React", "Next.js", "Express", "TailwindCSS"],
+    description:
+      "Travelyn is a modern travel package booking platform designed to help users explore destinations and discover exciting holiday packages. The website showcases a variety of travel experiences, including vacation packages, destination highlights, and trip options to suit different travel preferences. With an intuitive interface, engaging visuals, and organized package listings, Travelyn makes it easier for users to explore travel opportunities and plan their next adventure. The platform combines responsive design with a user-friendly browsing experience, delivering a smooth and convenient journey across desktop, tablet, and mobile devices.",
+      image: "./images/TRAVELyn(10).png",
+    link: "https://travelyn-nu.vercel.app/",
+  },
+
+
   {
     id: "p2",
     title: "Buytora",
@@ -25,43 +40,32 @@ const defaultProjects = [
     tags: ["React", "UI/UX Design", "Framer Motion", "Design System"],
     description:
       "A premium rental property platform designed to help users discover homes, apartments, and commercial properties through an intuitive search experience. Baytora brings together property listings, location-based discovery, detailed property information, and flexible filtering options to simplify the rental search process. Inspired by modern real estate platforms, the website focuses on elegant visuals, structured property cards, and responsive layouts to deliver a seamless experience for users exploring properties across different locations.",
-      image: "./images/Project02.png",
+      image: "./images/TRAVELyn(6).png",
     link: "https://baytora.vercel.app/",
   },
-  {
-    id: "p3",
-    title: "Travelyn",
-    category: " Package Booking Platform",
-    year: "2026",
-    tags: ["React", "Next.js", "Express", "TailwindCSS"],
-    description:
-      "Travelyn is a modern travel package booking platform designed to help users explore destinations and discover exciting holiday packages. The website showcases a variety of travel experiences, including vacation packages, destination highlights, and trip options to suit different travel preferences. With an intuitive interface, engaging visuals, and organized package listings, Travelyn makes it easier for users to explore travel opportunities and plan their next adventure. The platform combines responsive design with a user-friendly browsing experience, delivering a smooth and convenient journey across desktop, tablet, and mobile devices.",
-      image: "./images/Project03.jpeg",
-    link: "",
-  },
-  {
-    id: "p4",
-    title: "TripzyGo",
-    category: "Package Booking Platform",
-    year: "2026",
-    tags: ["React", "Node.js", "Express", "REST API"],
-    description:
-      "An intelligent travel planning platform that combines destination discovery with AI-powered personalized trip creation. TripzyGo enables users to explore travel packages and generate customized itineraries based on their preferences, interests, and travel goals. The website brings together modern UI design, organized package listings, and interactive planning features to make travel preparation more convenient, engaging, and personalized.",
-      image: "./images/Project04.jpeg",
-    link: "https://tripzygofrontend-eta.vercel.app/",
-  },
-  {
-    id: "p5",
-    title: "Digicam",
+
+    {
+    id: "p1",
+    title: "Flintsector",
     category: "E-Commerce",
     year: "2026",
-    tags: ["Figma", "Design Tokens", "React", "Radix UI"],
+    tags: ["Next.js", "Express.js", "PostgraSQL", "TailwindCSS"],
     description:
-      "A modern e-commerce platform dedicated to cameras, photography equipment, and essential accessories. Camora is designed to help photography enthusiasts discover products through a clean interface, visually appealing product displays, and organized shopping categories. The website combines responsive design with a user-friendly browsing experience, creating a professional digital storefront that highlights photography products while making product exploration simple and convenient.",
-      image: "./images/Project05.jpeg",
-    link: "https://digicam-sooty.vercel.app/",
+      "FlintSector is a modern streetwear e-commerce store specializing in oversized T-shirts and jersey bottom pants. Designed for streetwear enthusiasts, it combines bold styles, premium aesthetics, and a smooth shopping experience. The website features stylish product collections, detailed product pages, and WhatsApp-based ordering for a convenient and seamless shopping journey.",
+    image: "./images/TRAVELyn(4).png",
+    link: "https://flintsector-1eqj.vercel.app/",
   },
-  {
+
+
+
+
+
+
+
+
+
+
+ {
     id: "p10",
     title: "ERP Software",
     category: "Saas Application",
@@ -72,6 +76,19 @@ const defaultProjects = [
       image: "./images/Project10.png",
     link: "https://github.com/afsallll005-cloud/erp-intern.git",
   },
+
+  {
+    id: "p5",
+    title: "Digicam",
+    category: "E-Commerce",
+    year: "2026",
+    tags: ["Figma", "Design Tokens", "React", "Radix UI"],
+    description:
+      "A modern e-commerce platform dedicated to cameras, photography equipment, and essential accessories. Camora is designed to help photography enthusiasts discover products through a clean interface, visually appealing product displays, and organized shopping categories. The website combines responsive design with a user-friendly browsing experience, creating a professional digital storefront that highlights photography products while making product exploration simple and convenient.",
+      image: "./images/TRAVELyn(12).png",
+    link: "https://digicam-sooty.vercel.app/",
+  },
+ 
 
    {
     id: "p12",
@@ -93,7 +110,7 @@ const defaultProjects = [
     tags: ["Html", "Css", "Javascript"],
     description:
       "A modern fashion e-commerce website developed to showcase contemporary clothing through an elegant and visually engaging digital storefront. Ziora focuses on presenting collections with clean product layouts, stylish imagery, and intuitive navigation. The platform combines responsive design, modern UI components, and a streamlined shopping experience to create a fashion-focused website that reflects the brand's identity while making it easy for customers to explore different styles and collections.",
-      image: "./images/Project07.jpeg",
+      image: "./images/TRAVELyn(14).png",
     link: "https://afsallll005-cloud.github.io/zioraFashion/",
   },
  
@@ -108,52 +125,9 @@ const defaultProjects = [
 
 
 
-   {
-    id: "p9",
-    title: "Architype",
-    category: "Static",
-    year: "2026",
-    tags: [ "React", "Express"],
-    description:
-      "A modern architecture website designed to showcase innovative architectural concepts, residential projects, and contemporary design solutions. The platform combines elegant layouts, high-quality visuals, and carefully structured content to create an immersive browsing experience. With a focus on clean aesthetics, responsive design, and intuitive navigation, Architype presents architectural creativity through a sophisticated digital presence that works seamlessly across desktop, tablet, and mobile devices.",
-      image: "./images/Project09.jpeg",
-    link: "",
-  },
+
   
-  {
-    id: "p6",
-    title: "Kinza",
-    category: "Static",
-    year: "2025",
-    tags: ["Next.js", "Express", "MongoDB", "Charts"],
-    description:
-      "A vibrant beverage website designed to showcase refreshing drinks through colorful visuals, engaging product presentations, and a modern digital experience. Kinza focuses on creating a lively brand identity with attractive layouts, clear content hierarchy, and intuitive navigation. Its responsive interface ensures a consistent experience across different screen sizes while presenting beverage products in a visually appealing and accessible way.",
-      image: "./images/Project06.jpeg",
-    link: "",
-  },
-  
-  {
-    id: "p11",
-    title: "Hospital POS",
-    category: "E-Commerce",
-    year: "2026",
-    tags: ["Html", "Css", "Javascript"],
-    description:
-      "UCare is a hospital management application designed to streamline healthcare operations, manage hospital workflows, and support administrators, doctors, and receptionists through secure authentication and role-based access control.",
-      image: "./images/Project12.png",
-    link: "",
-  },
-   {
-    id: "p8",
-    title: "Ziora Perfumes",
-    category: "E-Commerce",
-    year: "2026",
-    tags: ["React", "Express", "Node.js", "MongoDB"],
-    description:
-      "A premium fragrance e-commerce website created to present perfumes through a refined and elegant digital shopping experience. Ziora Perfumes combines sophisticated visual styling, carefully arranged product displays, and a clean interface to communicate the character of a luxury fragrance brand. The website emphasizes product presentation, intuitive navigation, and responsive layouts to help customers explore fragrances in a polished and engaging online environment.",
-      image: "./images/Project08.jpeg",
-    link: "",
-  },
+ 
 
  
 ];
