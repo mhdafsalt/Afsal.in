@@ -1,4 +1,5 @@
 
+import Preloader from "@/components/Preloader/Preloader";
 import "./globals.css";
 
 export const metadata = {
@@ -114,7 +115,10 @@ export default function RootLayout({ children }) {
         />
       </head>
 
-      <body>{children}</body>
+      <body>
+        <Preloader />
+        {children}
+      </body>
     </html>
   );
 }

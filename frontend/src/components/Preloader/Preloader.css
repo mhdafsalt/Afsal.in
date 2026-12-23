@@ -1,0 +1,223 @@
+/* =========================================================
+   PREMIUM MINIMALIST PRELOADER
+   Pure black full-screen intro with blur-to-sharp name reveal
+   and staggered horizontal panel exit.
+========================================================= */
+
+.preloader-root {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 999999;
+  pointer-events: all;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.preloader-root.is-exiting {
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   STAGGERED HORIZONTAL BLACK PANELS
+   Overlap by 2px vertically to prevent subpixel seams
+   across 1x / 1.25x / 1.5x display scaling.
+--------------------------------------------------------- */
+
+.preloader-panels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.preloader-panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: calc(20% + 2px);
+  background-color: #000000;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: transform 0.88s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.preloader-panel-0 {
+  top: -1px;
+  transition-delay: 0.14s;
+}
+
+.preloader-panel-1 {
+  top: calc(20% - 1px);
+  transition-delay: 0.195s;
+}
+
+.preloader-panel-2 {
+  top: calc(40% - 1px);
+  transition-delay: 0.25s;
+}
+
+.preloader-panel-3 {
+  top: calc(60% - 1px);
+  transition-delay: 0.305s;
+}
+
+.preloader-panel-4 {
+  top: calc(80% - 1px);
+  transition-delay: 0.36s;
+}
+
+.preloader-root.is-exiting .preloader-panel {
+  transform: translate3d(101%, 0, 0);
+}
+
+/* ---------------------------------------------------------
+   CENTERED NAME REVEAL
+--------------------------------------------------------- */
+
+.preloader-text-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
+  contain: layout style;
+  transform: translate3d(0, 0, 0);
+}
+
+.preloader-name {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display, "TASA Orbiter", "Plus Jakarta Sans", "Inter", sans-serif);
+  font-size: clamp(18px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.preloader-char {
+  display: inline-block;
+  margin-inline: 0.045em;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(-0.08em, 0.26em, 0) scale(0.97);
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  animation: preloaderCharWrite 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  animation-delay: calc(0.16s + var(--char-index, 0) * 0.06s);
+}
+
+.preloader-char-space {
+  width: 0.36em;
+  margin-inline: 0;
+  animation: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  will-change: auto;
+}
+
+.preloader-root.is-exiting .preloader-name {
+  animation: preloaderTextExit 0.48s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes preloaderCharWrite {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translate3d(-0.08em, 0.26em, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes preloaderTextExit {
+  from {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translate3d(0, -10px, 0) scale(0.985);
+  }
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE TUNING
+--------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .preloader-name {
+    font-size: clamp(18px, 5.4vw, 34px);
+  }
+
+  .preloader-char {
+    margin-inline: 0.04em;
+  }
+}
+
+@media (max-width: 380px) {
+  .preloader-text-wrap {
+    padding: 0 14px;
+  }
+
+  .preloader-name {
+    font-size: clamp(16px, 5.2vw, 22px);
+  }
+
+  .preloader-char {
+    margin-inline: 0.03em;
+  }
+}
+
+/* ---------------------------------------------------------
+   REDUCED MOTION ACCESSIBILITY
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-char {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .preloader-panel {
+    transition: opacity 0.25s ease;
+    transition-delay: 0s !important;
+  }
+
+  .preloader-root.is-exiting .preloader-name {
+    animation: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .preloader-root.is-exiting .preloader-panel {
+    transform: none;
+    opacity: 0;
+  }
+}
