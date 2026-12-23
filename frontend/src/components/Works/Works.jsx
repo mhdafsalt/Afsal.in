@@ -134,6 +134,41 @@ const defaultProjects = [
 
 const INITIAL_PROJECT_COUNT = 8;
 
+function PillArrowIcon() {
+  return (
+    <span className="forma-pill-icon" aria-hidden="true">
+      <svg
+        className="forma-pill-arrow forma-pill-arrow-primary"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+      <svg
+        className="forma-pill-arrow forma-pill-arrow-secondary"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+    </span>
+  );
+}
+
 export default function Works({ onOpenContact }) {
   const [showMore, setShowMore] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
@@ -141,26 +176,6 @@ export default function Works({ onOpenContact }) {
   const [loading, setLoading] = useState(false);
 
   const shouldReduceMotion = useReducedMotion();
-  const [columns, setColumns] = useState(4);
-
-  useEffect(() => {
-    const updateColumns = () => {
-      const width = window.innerWidth;
-      if (width <= 420) {
-        setColumns(1);
-      } else if (width <= 640) {
-        setColumns(2);
-      } else if (width <= 900) {
-        setColumns(3);
-      } else {
-        setColumns(4);
-      }
-    };
-
-    updateColumns();
-    window.addEventListener("resize", updateColumns);
-    return () => window.removeEventListener("resize", updateColumns);
-  }, []);
 
   /* =========================================================
      FETCH PROJECTS FROM BACKEND
@@ -258,54 +273,74 @@ export default function Works({ onOpenContact }) {
   return (
     <>
       {/* =====================================================
-          WORKS / PROJECTS SECTION
+          WORKS / PROJECTS SECTION (FORMA EDITORIAL STYLE)
       ====================================================== */}
-      <section className="vl-section vl-projects-section" id="projects" aria-label="Featured Projects">
-        <div className="vl-container">
+      <section className="forma-portfolio-section" id="projects" aria-label="Featured Projects">
+        <div className="forma-portfolio-container">
 
-          {/* =================================================
-              CURRENT SECTION HEADER (PRESERVED EXACTLY AS REQUESTED)
-          ================================================== */}
-          <div className="vl-section-head">
-            <span className="vl-label">Projects</span>
-            <div className="vl-head-row">
-              <h2 className="vl-heading">
-                DIGITAL EXPERIENCES<span className="vl-heading-muted"> I’VE BUILT.</span>
+          {/* SECTION HEADER */}
+          <div className="forma-portfolio-header">
+            <div className="forma-portfolio-heading-group">
+              <span className="forma-portfolio-eyebrow">(Portfolio)</span>
+              <h2 className="forma-portfolio-title">
+                Projects Built with{" "}
+                <em className="forma-portfolio-title-italic">Obsession.</em>
               </h2>
-              <p className="vl-head-desc">
-                A curated selection of digital products built around bold ideas, crafted through meticulous details, and made to live beyond the frame.
-              </p>
             </div>
+
+            {hasMoreProjects ? (
+              <button
+                type="button"
+                className="forma-pill-btn forma-header-btn"
+                onClick={handleToggleShowMore}
+                aria-label={showMore ? "Show fewer projects" : "View all work"}
+              >
+                <PillArrowIcon />
+                <span className="forma-pill-label">
+                  {showMore ? "Show Less" : "View All Work"}
+                </span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="forma-pill-btn forma-header-btn"
+                onClick={() => {
+                  if (onOpenContact) onOpenContact();
+                }}
+                aria-label="Start a project - Open contact form"
+              >
+                <PillArrowIcon />
+                <span className="forma-pill-label">Start a Project</span>
+              </button>
+            )}
           </div>
 
-          {/* =================================================
-              PROJECT GRID (CLEAN 4-COLUMN VISUAL POSTER CARDS)
-          ================================================== */}
+          {/* STAGGERED 2-COLUMN EDITORIAL GRID */}
           {displayedProjects.length > 0 ? (
-            <div className="works-grid">
+            <div className="forma-projects-grid">
               {displayedProjects.map((project, index) => (
                 <motion.div
                   key={project.id}
-                  className="project-reveal-item"
+                  className="forma-grid-item"
                   initial={
                     shouldReduceMotion
-                      ? { opacity: 1, y: 0, scale: 1 }
-                      : { opacity: 0, y: 32, scale: 0.95 }
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 40 }
                   }
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15, margin: "0px 0px -40px 0px" }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12, margin: "0px 0px -40px 0px" }}
                   transition={{
-                    duration: shouldReduceMotion ? 0 : 0.65,
+                    duration: shouldReduceMotion ? 0 : 0.7,
                     ease: [0.16, 1, 0.3, 1],
-                    delay: shouldReduceMotion ? 0 : (index % columns) * 0.08,
+                    delay: shouldReduceMotion ? 0 : (index % 2) * 0.1,
                   }}
                 >
                   <article
-                    className="project-card"
+                    className="forma-project-card"
                     onClick={() => setSelectedProject(project)}
                     tabIndex={0}
                     role="button"
-                    aria-label={`Open details for ${project.title}`}
+                    aria-label={`View details for ${project.title}`}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
@@ -313,28 +348,38 @@ export default function Works({ onOpenContact }) {
                       }
                     }}
                   >
-                    {/* PROJECT POSTER IMAGE */}
-                    <div className="project-image-wrapper">
+                    {/* IMAGE WRAP */}
+                    <div className="forma-card-media">
                       <img
                         src={project.image}
                         alt={`${project.title} — ${project.category} Web Application by Mohammed Afsal`}
-                        className="project-img"
+                        className="forma-card-img"
                         loading="lazy"
                         decoding="async"
                         onError={(e) => {
-                          e.currentTarget.src = "/images/works(1).png";
+                          e.currentTarget.src = "/images/Project10.png";
                         }}
                       />
+                    </div>
 
-                      {/* HOVER OVERLAY */}
-                      <div className="project-overlay">
-                        <span className="project-overlay-title">{project.title}</span>
-                        <span className="project-overlay-btn" aria-hidden="true">
-                          <svg width="13" height="13" viewBox="0 0 256 256" fill="currentColor">
-                            <path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z" />
-                          </svg>
+                    {/* CONTENT */}
+                    <div className="forma-card-content">
+                      <div className="forma-card-meta">
+                        <span className="forma-card-category">
+                          {project.category.trim()}
                         </span>
+                        <span className="forma-card-year">@{project.year}</span>
                       </div>
+
+                      <div className="forma-card-text">
+                        <h3 className="forma-card-title">{project.title}</h3>
+                        <p className="forma-card-desc">{project.description}</p>
+                      </div>
+
+                      <span className="forma-pill-btn forma-card-btn">
+                        <PillArrowIcon />
+                        <span className="forma-pill-label">View Project</span>
+                      </span>
                     </div>
                   </article>
                 </motion.div>
@@ -357,28 +402,18 @@ export default function Works({ onOpenContact }) {
             </div>
           )}
 
-          {/* =================================================
-              VIEW MORE PROJECTS BUTTON (AFTER 8 WORKS)
-          ================================================== */}
+          {/* BOTTOM TOGGLE WHEN MORE PROJECTS EXIST */}
           {hasMoreProjects && (
-            <div className="works-cta-container">
+            <div className="forma-bottom-cta">
               <button
                 type="button"
-                className="load-more-btn"
+                className="forma-pill-btn"
                 onClick={handleToggleShowMore}
-                aria-label={showMore ? "Show fewer projects" : "View more projects"}
+                aria-label={showMore ? "Show fewer projects" : "View all work"}
               >
-                <span>{showMore ? "Show Less" : "More Projects"}</span>
-                <span className="load-more-icon" aria-hidden="true">
-                  {showMore ? (
-                    <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor">
-                      <path d="M213.66,165.66a8,8,0,0,1-11.32,0L128,91.31,53.66,165.66a8,8,0,0,1-11.32-11.32l80-80a8,8,0,0,1,11.32,0l80,80A8,8,0,0,1,213.66,165.66Z" />
-                    </svg>
-                  ) : (
-                    <svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor">
-                      <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z" />
-                    </svg>
-                  )}
+                <PillArrowIcon />
+                <span className="forma-pill-label">
+                  {showMore ? "Show Less" : "View All Work"}
                 </span>
               </button>
             </div>
@@ -421,7 +456,7 @@ export default function Works({ onOpenContact }) {
                 alt={`${selectedProject.title} — ${selectedProject.category} Project Showcase by Mohammed Afsal`}
                 decoding="async"
                 onError={(e) => {
-                  e.currentTarget.src = "/images/works(1).png";
+                  e.currentTarget.src = "/images/Project10.png";
                 }}
               />
             </div>
